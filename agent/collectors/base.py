@@ -1,12 +1,10 @@
 ﻿from abc import ABC, abstractmethod
-from typing import TypeDict, Optional
-
-class SystemReport(TypedDict)@"
-from abc import ABC, abstractmethod
 from typing import TypedDict, Optional
 
 
-class SystemReport(TypedDict):
+# Definiert das einheitliche Datenformat, das jeder Collector zurückgeben muss.
+# egal ob Linux oder Windows dahintersteckt, agent.py  bekommt immer dieseleben Felder
+class SystemReport(TypedDict): 
     hostname: str
     os: str
     cpu_percent: float
@@ -16,10 +14,10 @@ class SystemReport(TypedDict):
     pending_updates: Optional[int]
 
 
-class BaseCollector(ABC):
-    """Basis-Interface für alle plattformspezifischen Collectors (Strategy Pattern)."""
-
+# Strategy Pattern: erzwingt, dass jede Plattform-Implementierung (Linux,Windows)
+# eine collect()-Methode hat. Python verweigert die Instanziierung einer Unterklasse,
+# die collect() nicht implementiert - TypeError statt eines stillen Bugs zur Laufzeit.
+class BaseCollector(ABC): 
     @abstractmethod
     def collect(self) -> SystemReport:
-        """Sammelt Systemdaten und gibt sie im einheitlichen Report-Format zurück."""
         raise NotImplementedError
