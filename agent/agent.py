@@ -1,7 +1,7 @@
 import platform
 import json
 
-import requests 
+import requests
 
 from .collectors.windows_collector import WindowsCollector
 from .collectors.linux_collector import LinuxCollector
@@ -15,12 +15,13 @@ def get_collector():
         return LinuxCollector()
     else:
         raise NotImplementedError(f"Keine Collector-Implementierung fur {system}")
-    
+
 
 def load_config():
     with open("agent/config.json") as f:
         return json.load(f)
-    
+
+
 def send_report(report, config):
     try:
         response = requests.post(config["api_url"], json=report, timeout=5)
@@ -28,9 +29,11 @@ def send_report(report, config):
         print(f"Erfolgreich gesendet: {response.status_code}")
     except requests.exceptions.RequestException as e:
         print(f"Fehler beim Senden: {e}")
-    if __name__ == "__main__":
-        config = load_config()
-        collector = get_collector()
-        report = collector.collect()
-        print(json.dumps(report, indent=2))
-        send_report(report, config)
+
+
+if __name__ == "__main__":
+    config = load_config()
+    collector = get_collector()
+    report = collector.collect()
+    print(json.dumps(report, indent=2))
+    send_report(report, config)
