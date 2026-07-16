@@ -35,5 +35,6 @@ if __name__ == "__main__":
     config = load_config()
     collector = get_collector()
     report = collector.collect()
+    report["device_id"] = config["device_id"]
     print(json.dumps(report, indent=2))
     send_report(report, config)
